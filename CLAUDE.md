@@ -52,7 +52,7 @@ Listings must be specific to the 84th Street area (ZIP 90003 and nearby). They a
 
 All owner-specific values are in labeled CONFIG blocks (see `TRANSFER.md`):
 
-- `app.js`: `SHEET_URL` (the published CSV link) and `REPORT_EMAIL` (`b.overton@bdips.org`).
+- `app.js`: `SHEET_URL` (the published CSV link) and `REPORT_EMAIL` (`s.reeves@bdips.org`, the inbox for "Report incorrect information").
 - `analytics.js`: `GA_MEASUREMENT_ID` (`G-95HD1P3GLD`, BDIPS's own GA4 property). Blank it to turn analytics off.
 - `tools/link-checker.gs`: `REPORT_TO` and `GUIDE_URL`.
 - Site address: `https://mwitham-gif.github.io/BDIPS_84th/` (canonical, og tags, QR code, link checker).

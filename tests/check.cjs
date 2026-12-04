@@ -87,7 +87,7 @@ function staticChecks() {
   check('website links are limited to http and https', /function normalizeWebsiteUrl[\s\S]*?\^https\?:\\\/\\\//.test(app));
   check('analytics reports to the BDIPS GA4 property only', SHIPPED_GA_ID === 'G-95HD1P3GLD', JSON.stringify(SHIPPED_GA_ID));
   check('index.html has no static analytics tag or ID', !/gtag|googletagmanager\.com\/gtag|G-[A-Z0-9]{8,}/.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')));
-  check('report emails go to b.overton@bdips.org', /const REPORT_EMAIL = 'b\.overton@bdips\.org';/.test(app));
+  check('report emails go to s.reeves@bdips.org', /const REPORT_EMAIL = 's\.reeves@bdips\.org';/.test(app));
   check('the link checker reports to b.overton@bdips.org and names this site', /const REPORT_TO = 'b\.overton@bdips\.org';/.test(read('tools/link-checker.gs')) && /const GUIDE_URL = 'https:\/\/mwitham-gif\.github\.io\/BDIPS_84th\/';/.test(read('tools/link-checker.gs')));
   check('the page names this site in its canonical, og:url and og:image', ['rel="canonical" href', 'property="og:url" content', 'property="og:image" content'].every(key => new RegExp(key + '="https://mwitham-gif\\.github\\.io/BDIPS_84th/').test(html)));
   // Social card: a 1200x630 image with its size and description declared.
@@ -410,6 +410,23 @@ async function browserChecks() {
     const qrAlt = await page.locator('.ps-qr').first().getAttribute('alt');
     check('the printed QR code has a description', qrAlt === 'QR code that opens this guide', String(qrAlt));
     check('no errors (footer)',problems.length === 0, problems.join(' | '));
+    await context.close();
+  }
+
+  // "Report incorrect information" opens an email to the report inbox, in both languages.
+  console.log('Browser checks: report email address');
+  {
+    const { context, page, problems } = await openWith('tests/fixtures/sample.csv', '', { analytics: false });
+    for (const l of ['en', 'es']) {
+      await page.click(`#btn-${l}`);
+      await page.waitForTimeout(150);
+      const href = (await page.locator('.card .btn-report').first().getAttribute('href')) || '';
+      // The button opens a Gmail compose window (to=...) or a mailto: link; read the recipient from either.
+      const recipient = /^mailto:/i.test(href) ? decodeURIComponent(href.slice(7).split('?')[0]) : (new URL(href).searchParams.get('to') || '');
+      check(`the Report button writes to s.reeves@bdips.org (${l})`, recipient === 's.reeves@bdips.org', `${recipient} <- ${href.slice(0, 90)}`);
+      check(`the Report button never mentions the old address (${l})`, !/overton/i.test(decodeURIComponent(href)), href.slice(0, 90));
+    }
+    check('no errors (report email address)', problems.length === 0, problems.join(' | '));
     await context.close();
   }
 
