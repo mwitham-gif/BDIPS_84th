@@ -9,7 +9,7 @@ All owner-specific values live in two labeled **CONFIG blocks**, so most moves a
 | Value | Where | Today |
 | --- | --- | --- |
 | `SHEET_URL` (published sheet CSV link) | CONFIG block at the top of `app.js` | blank (not published yet) |
-| `REPORT_EMAIL` ("Report outdated info" inbox) | CONFIG block at the top of `app.js` | `b.overton@bdips.org` |
+| `REPORT_EMAIL` ("Report outdated info" inbox) | CONFIG block at the top of `app.js` | `s.reeves@bdips.org` |
 | `GA_MEASUREMENT_ID` (GA4) | CONFIG block at the top of `analytics.js` | `G-95HD1P3GLD` (created by the owner) |
 | `REPORT_TO` and `GUIDE_URL` | top of `tools/link-checker.gs` | `b.overton@bdips.org`, current site address |
 | Site address | see step 5 | `https://mwitham-gif.github.io/BDIPS_84th/` |

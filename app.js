@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Staff inbox that receives "Report outdated info" emails.
-const REPORT_EMAIL = 'b.overton@bdips.org';
+const REPORT_EMAIL = 's.reeves@bdips.org';
 
 // The published Google Sheet (File > Share > Publish to web > CSV link).
 // If this is ever blank, the site makes no request and shows its "could not
